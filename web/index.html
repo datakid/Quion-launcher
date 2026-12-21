@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="ink">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quion</title>
+  <meta name="description" content="Quion shows its work. The front door to the Quion suite.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="brand/quion.svg" type="image/svg+xml">
+  <link rel="preload" href="brand/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/quion.css">
+  <script src="js/theme-boot.js"></script>
+</head>
+<body>
+  <a class="skip" href="#apps">Skip to apps</a>
+
+  <header class="bar">
+    <div class="brand">
+      <img class="on-ink" src="brand/quion.svg" alt="" width="28" height="28">
+      <img class="on-paper" src="brand/quion-ink.svg" alt="" width="28" height="28">
+      <span>Quion</span>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="ink" aria-pressed="true">Ink</button>
+        <button type="button" data-theme-set="paper" aria-pressed="false">Paper</button>
+      </div>
+      <button type="button" class="btn" id="open-palette" aria-haspopup="dialog">Commands <kbd id="palette-key">Ctrl K</kbd></button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="lede" aria-labelledby="title">
+      <p class="label">Suite launcher</p>
+      <h1 id="title">Shows<br>its<br><em>work.</em></h1>
+      <p class="thesis">Open the workbook someone else built and understand it.</p>
+      <p class="keys" id="keys"></p>
+      <dl class="trace" id="trace" aria-live="polite" aria-label="Selected app"></dl>
+    </section>
+
+    <section class="switcher" aria-labelledby="apps-h">
+      <h2 class="label" id="apps-h">Apps</h2>
+      <ol class="apps" id="apps"></ol>
+      <p class="error" id="error" role="alert" hidden></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="readout" id="readout" aria-label="Status"></p>
+    <p class="legal" id="legal"></p>
+  </footer>
+
+  <div class="corner" id="corner" aria-hidden="true"></div>
+
+  <dialog class="palette" id="palette" aria-label="Command palette">
+    <div class="palette-in">
+      <input id="palette-q" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list"
+             aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a command">
+      <ul id="palette-list" role="listbox" aria-label="Commands"></ul>
+      <p class="palette-help"><kbd>Up</kbd><kbd>Down</kbd> move <kbd>Enter</kbd> run <kbd>Esc</kbd> close</p>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
