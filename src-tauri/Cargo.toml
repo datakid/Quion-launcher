@@ -1,0 +1,22 @@
+[package]
+name = "quion"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+publish = false
+
+[lib]
+name = "quion_lib"
+
+[build-dependencies]
+tauri-build = "2"
+resvg = { version = "0.45", default-features = false }
+tiny-skia = { version = "0.11", features = ["png-format"] }
+
+[dependencies]
+tauri = "2"
+tauri-plugin-opener = "2"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

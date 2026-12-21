@@ -1,66 +1,37 @@
-# Quion suite launcher
+# Quion launcher
 
-The front door to Quion M, D and V. Pure static HTML, CSS and ES modules: no build, no npm, no framework, no CDN.
+One static UI, served as-is by Vercel and embedded by Tauri 2. No npm, frontend build, remote font service or runtime asset download. The launcher is local; following a launch or repository link requires network access.
 
-This pass delivers the web UI only. The Tauri shell (`src-tauri/`) is not written yet.
+## Prepare a fresh workspace
 
-## Structure
+From the repo root, run `python3 tools/vendor.py` once before publishing. This uses the Python standard library to reuse existing assets or fetch missing original files from Quion-M `brand/`: display.woff2 (Bricolage Grotesque), sans.woff2 (IBM Plex Sans), mono.woff2 (IBM Plex Mono), OFL-Display.txt and OFL-Plex.txt. It writes local declarations in web/brand/fonts.css. Commit the whole web/brand folder. Without that step the launcher works with installed/system fonts. The italic headline accent uses a system serif. SVG geometry follows datakid/Quion-launcher web/brand.
 
-```
-vercel.json            serves web/ statically, no build command, no functions
-.gitignore             already covers src-tauri/target, .vercel, node_modules, logs
-index.html             workspace preview redirect to web/ (Vercel and Tauri never serve it)
-web/
-  index.html           page shell; contains no app names or cards
-  apps/registry.js     every app: the only file to edit to add, reorder, disable or remove one
-  js/app.js            renders rows, keys, command palette, readout and footer from the registry
-  js/theme-boot.js     applies the stored Ink/Paper choice before first paint
-  css/quion.css        tokens, layout, motion
-  brand/               marks, fonts and font licences
-```
+## Web
 
-## Add, change or remove an app
+Run `python3 -m http.server 8080 --directory web` and visit http://localhost:8080. ES modules need HTTP rather than file URLs. The repository root index.html is only a preview redirect. In Vercel use Other, repository root, no install or build command; vercel.json publishes web/ with a same-origin CSP and no functions.
 
-Edit `web/apps/registry.js` only. The field list is documented at the top of that file.
+- web/index.html and style.css: page, controls, responsive switcher.
+- web/theme.js: before-paint System (default), Light (paper), Dark (ink); localStorage key quion.theme.
+- web/app.js: validated registry, navigation, command search, status and legal line.
+- web/apps/registry.js: only source of app entries. Duplicate an object; give it a unique id, uppercase letter, name, role, blurb, language, accent, existing local brand/*.svg mark, status, enabled flag, HTTPS sourceUrl and, for live entries, HTTPS webUrl. desktop is null for the same destination or {url: 'https://…'} for a different HTTPS target. Use source for source-only releases and planned for status only. Reorder the array to reassign number keys. Delete or set enabled:false to remove everywhere. Unknown statuses, duplicate ids/letters and invalid required URLs are ignored.
 
-- Array order is display order and sets the number keys (1, 2, 3 and so on). `letter` sets the letter key.
-- `enabled: false` hides an entry everywhere.
-- `status: "live"` opens `webUrl` (or `desktop.url` in the desktop shell). `status: "source"` shows "View source" and opens `sourceUrl`. `status: "planned"` lists the app with no action.
-- An entry with an unknown status, a repeated id or letter, or no https destination for its status is not rendered.
+## Desktop
 
-All three apps are currently `source` because none of their READMEs lists a deployed URL. When an app is deployed, set its `webUrl` and change `status` to `live`.
+Install current stable Rust (1.90+) and OS dependencies listed at https://v2.tauri.app/start/prerequisites/. From the root:
 
-## Keys
-
-| Key | Action |
-|---|---|
-| M, D, V or 1, 2, 3 | Open that app (letters and numbers come from the registry) |
-| Up, Down, then Enter | Move through the apps and open the focused one |
-| Ctrl/Cmd K or / | Command palette |
-| T | Switch Ink and Paper |
-
-The theme is stored in `localStorage` under `quion.theme` (`ink` or `paper`). Nothing else is stored.
-
-## Run locally
-
-ES modules need HTTP, not `file:`. From the repository root:
-
-```
-python -m http.server 8080 --directory web
+```sh
+cd src-tauri
+cargo generate-lockfile  # only for the initial checkout without Cargo.lock
+cargo check --locked
+cargo build --locked
+cargo run --locked
 ```
 
-Then open `http://localhost:8080/`.
+Commit src-tauri/Cargo.lock and src-tauri/icons/ after the first check. build.rs rasterizes the suite SVG to PNG, ICO and ICNS before Tauri consumes them. It does not rebuild the UI. src/main.rs and src/lib.rs start the native window defined by tauri.conf.json. The main window capability only grants opener for HTTPS in the default browser; no path access or shell plugin. To package on the target OS, install `cargo install tauri-cli --version '^2' --locked` and run `cargo tauri build` from the repository root.
 
-## Vercel
+## Smoke checks
 
-`vercel.json` sets everything. In the project settings leave Framework Preset as Other, Build Command and Install Command empty, Root Directory as the repository root. Output Directory is `web` (set by `vercel.json`). The file also sends a `default-src 'self'` Content-Security-Policy, so adding any remote asset will be blocked by design.
-
-## Brand assets
-
-- `brand/m.svg`, `display.woff2` (Bricolage Grotesque), `sans.woff2` (IBM Plex Sans), `mono.woff2` (IBM Plex Mono), `OFL-Display.txt` and `OFL-Plex.txt` are copied unchanged from `datakid/Quion-M` `brand/`.
-- `brand/d.svg`, `brand/v.svg`, `brand/quion.svg` (for Ink) and `brand/quion-ink.svg` (for Paper) were not in that folder. They are constructed from `m.svg` and the identity board rule: the same 96 x 96, rx 18 tile with the bottom-right corner cut away, one letter, and for the suite mark a Q with all three pigments in the corner. Replace them with the official files if those exist elsewhere.
-
-## Not done yet
-
-- `src-tauri/` (Tauri 2 shell with `frontendDist: "../web"`, opener capability limited to https, icons from the suite mark). `app.js` already detects Tauri and calls `window.__TAURI__.opener.openUrl`, which needs `withGlobalTauri: true` and the opener plugin.
-- Real `webUrl` values for M, D and V.
+- Verify only same-origin assets in Network, no Console errors. Check at 375, 768 and 1280 px and with reduced motion. Inspect launcher offline via the desktop build.
+- Try M/D/V and 1/2/3, arrows and Enter, and each Source link. Confirm one external destination per action. Open commands with Ctrl/Cmd K or /, type to filter, use arrows, Enter and Escape.
+- Change appearance, reload, then select System and change OS appearance.
+- Temporarily disable or reorder one registry entry. Reload and verify entries, status count, numeric keys, palette and legal line. Try a new unique planned entry and ensure there is no launch link. Revert the fixture changes.

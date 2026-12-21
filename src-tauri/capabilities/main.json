@@ -1,0 +1,8 @@
+{
+  "identifier": "main-https",
+  "description": "Only open HTTPS URLs in the system browser from the local launcher window.",
+  "windows": ["main"],
+  "permissions": [
+    { "identifier": "opener:allow-open-url", "allow": [{ "url": "https://*" }] }
+  ]
+}
