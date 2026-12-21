@@ -10,10 +10,13 @@ From the repo root, run `python3 tools/vendor.py` once before publishing. This u
 
 Run `python3 -m http.server 8080 --directory web` and visit http://localhost:8080. ES modules need HTTP rather than file URLs. The repository root index.html is only a preview redirect. In Vercel use Other, repository root, no install or build command; vercel.json publishes web/ with a same-origin CSP and no functions.
 
-- web/index.html and style.css: page, controls, responsive switcher.
+- web/index.html and style.css: page, controls, responsive switcher. style.css is the restyled sheet for this copy; markup and copy are unchanged.
+- Not carried over from the original repository: web/css/quion.css, web/js/app.js and web/js/theme-boot.js, which no page loads.
+- web/grain.svg: local paper texture used by style.css.
+- web/brand/: marks, vendored WOFF2 fonts, licences and fonts.css, all committed in this copy.
 - web/theme.js: before-paint System (default), Light (paper), Dark (ink); localStorage key quion.theme.
 - web/app.js: validated registry, navigation, command search, status and legal line.
-- web/apps/registry.js: only source of app entries. Duplicate an object; give it a unique id, uppercase letter, name, role, blurb, language, accent, existing local brand/*.svg mark, status, enabled flag, HTTPS sourceUrl and, for live entries, HTTPS webUrl. desktop is null for the same destination or {url: 'https://…'} for a different HTTPS target. Use source for source-only releases and planned for status only. Reorder the array to reassign number keys. Delete or set enabled:false to remove everywhere. Unknown statuses, duplicate ids/letters and invalid required URLs are ignored.
+- web/apps/registry.js: only source of app entries. Duplicate an object; give it a unique id, uppercase letter, name, role, blurb, language, accent, existing local brand/*.svg mark, status, (accent also tints the card), enabled flag, HTTPS sourceUrl and, for live entries, HTTPS webUrl. desktop is null for the same destination or {url: 'https://…'} for a different HTTPS target. Use source for source-only releases and planned for status only. Reorder the array to reassign number keys. Delete or set enabled:false to remove everywhere. Unknown statuses, duplicate ids/letters and invalid required URLs are ignored.
 
 ## Desktop
 

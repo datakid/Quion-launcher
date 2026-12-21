@@ -17,7 +17,7 @@ if(native){document.addEventListener('click',async e=>{
  try{await native.core.invoke('plugin:opener|open_url',{url:anchor.href})}catch{$('error').textContent='Error: Could not open '+anchor.href;$('error').hidden=false}
 })}
 list.forEach((a,i)=>{
- const card=el('article'),top=el('div','top'),mark=el('img','mark'),keys=el('div','keys'),actions=el('div','actions');mark.alt='';mark.src=a.mark;
+ const card=el('article'),top=el('div','top'),mark=el('img','mark'),keys=el('div','keys'),actions=el('div','actions');mark.alt='';mark.src=a.mark;if(/^#[0-9a-f]{6}$/i.test(a.accent))card.style.setProperty('--accent',a.accent);
  const live=a.status==='live',planned=a.status==='planned';let primary;
  if(!planned){keys.append(el('kbd','',a.letter));if(i<9)keys.append('/',el('kbd','',i+1));
  primary=link(live?'Launch':'View source',live?(native?a.desktop?.url??a.webUrl:a.webUrl):a.sourceUrl,true,a);actions.append(primary);

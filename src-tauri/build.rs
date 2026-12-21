@@ -29,14 +29,12 @@ fn main() {
     save("128x128@2x.png", &png);
     save("icon.png", &png);
 
-    // ICO: a 256px PNG at byte offset 6 + 16, 32 bits per pixel.
     let mut ico = vec![0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 32, 0];
     ico.extend_from_slice(&(png.len() as u32).to_le_bytes());
     ico.extend_from_slice(&22u32.to_le_bytes());
     ico.extend_from_slice(&png);
     save("icon.ico", &ico);
 
-    // ICNS chunk lengths include each chunk's eight-byte header.
     let mut icns = b"icns\0\0\0\0".to_vec();
     for (kind, size) in [(b"ic07", 128), (b"ic08", 256), (b"ic09", 512), (b"ic10", 1024)] {
         let data = render(size);
