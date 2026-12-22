@@ -13,7 +13,7 @@ Run `python3 -m http.server 8080 --directory web` and visit http://localhost:808
 - web/index.html and style.css: page, controls, responsive switcher. style.css is the restyled sheet for this copy. The hero enlarges the Q mark's geometry; the art-m, art-d and art-v symbols in index.html are the card illustrations. Brand marks and icons are unchanged; the header lockup reads Quion Launcher instead of Quion / Launcher.
 - Not carried over from the original repository: web/css/quion.css, web/js/app.js and web/js/theme-boot.js, which no page loads.
 - Desktop layout: from 900 px wide, the header, hero, cards and footer share one window. Hero type, card art and padding scale with window height, with a compact step at 780 px tall and below. It fits at 560 px tall and scrolls slightly at 520. Under 900 px wide the cards stack and the page scrolls. The desktop window opens at 1180 × 640 so it fits a 768 px tall screen.
-- Quoin (https://power-query-manager.vercel.app/) is a separate file-based tool, not a suite app. It has a footer link (#quoin in index.html) and a command palette entry in app.js, and is deliberately absent from the registry.
+- Quoin (https://power-query-manager.vercel.app/) is a separate file-based tool, not a suite app. It has a footer link (#quoin in index.html) and a command palette entry, "Open a workbook in Quoin web", in app.js, and is deliberately absent from the registry.
 - web/grain.svg: local paper texture used by style.css.
 - web/brand/: marks, vendored WOFF2 fonts, licences and fonts.css, all committed in this copy.
 - web/theme.js: before-paint System (default), Light (paper), Dark (ink); localStorage key quion.theme. Updates the theme-color meta.

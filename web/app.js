@@ -43,7 +43,7 @@ for(const [mode,title] of Object.entries(theme.modes)){
 update();trigger.onclick=()=>toggleMenu(menu.hidden);
 for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{if(!e.target.closest('.themes'))toggleMenu(false)});
 const dialog=document.querySelector('dialog'),filter=$('filter'),results=$('results');let selected=0;
-commands.push({label:'Open a workbook in Quoin',keywords:'excel xlsx xlsm file upload power query vba',run:()=>$('quoin').click()});
+commands.push({label:'Open a workbook in Quoin web',keywords:'excel xlsx xlsm file upload power query vba',run:()=>$('quoin').click()});
 commands.push({label:'Launcher source',run:()=>$('repo').click()});
 function highlight(index){const rows=results.children;if(!rows.length)return;selected=(index+rows.length)%rows.length;Array.from(rows).forEach((r,i)=>r.classList.toggle('active',i===selected));rows[selected].scrollIntoView({block:'nearest'})}
 function search(){results.replaceChildren();for(const c of commands){if(!(c.label+' '+(c.keywords||'')).toLowerCase().includes(filter.value.trim().toLowerCase()))continue;const b=el('button','',c.label);if(c.mark){const im=el('img','hit');im.src=c.mark;im.alt='';b.prepend(im)}if(c.key)b.append(el('kbd','',c.key));b.onclick=()=>{dialog.close();c.run()};results.append(b)}if(!results.children.length)results.textContent='No matching commands';highlight(0)}
