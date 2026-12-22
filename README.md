@@ -12,7 +12,11 @@ Run `python3 -m http.server 8080 --directory web` and visit http://localhost:808
 
 - web/index.html and style.css: page, controls, responsive switcher. style.css is the restyled sheet for this copy. The hero enlarges the Q mark's geometry; the art-m, art-d and art-v symbols in index.html are the card illustrations. Brand marks and icons are unchanged; the header lockup reads Quion Launcher instead of Quion / Launcher.
 - Not carried over from the original repository: web/css/quion.css, web/js/app.js and web/js/theme-boot.js, which no page loads.
-- Desktop layout: from 900 px wide, the header, hero, cards and footer share one window. Hero type, card art and padding scale with window height, with a compact step at 780 px tall and below. It fits at 560 px tall and scrolls slightly at 520. Under 900 px wide the cards stack and the page scrolls. The desktop window opens at 1180 × 640 so it fits a 768 px tall screen.
+- Desktop layout: from 900 px wide, the header, hero, cards and footer share one window. Hero type, card art and padding scale with window height, with a compact step at 780 px tall and below. Card shortcut chips (M / 1) show from 1000 px wide. It fits at 560 px tall even at 900 px wide, and scrolls slightly at 520. Under 900 px wide the cards stack, the footer stacks under the legal line, and the page scrolls. The desktop window opens at 1180 × 640 so it fits a 768 px tall screen.
+- Focus: a card's primary button, card body and Source link give the same tint, accent and arrow nudge when reached by keyboard as on hover.
+- Command palette: an empty search shows a muted message; the palette is capped at 28 vh from the top and scrolls its results, so it stays inside the window even at 500 px tall.
+- Hero clearance: the slogan is capped at 10 vw below 900 px wide and 10.8 vw from 900 px, so it stops short of the Q guide circle at every side-by-side size tested (621–1920 px, at least 13 px clearance).
+- Card art notch: the black corner triangle is min(52 px, 42% of panel height), so it shrinks with short panels instead of nearly filling them.
 - Quoin (https://power-query-manager.vercel.app/) is a separate file-based tool, not a suite app. It has a footer link (#quoin in index.html) and a command palette entry, "Open a workbook in Quoin web", in app.js, and is deliberately absent from the registry.
 - web/grain.svg: local paper texture used by style.css.
 - web/brand/: marks, vendored WOFF2 fonts, licences and fonts.css, all committed in this copy.
