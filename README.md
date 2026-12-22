@@ -1,6 +1,8 @@
-# Quion launcher
+# <img src="web/brand/quion.svg" height="30" align="top" alt="Quion Launcher logo"> Quion launcher
 
 One static UI, served as-is by Vercel and embedded by Tauri 2. No npm, frontend build, remote font service or runtime asset download. The launcher is local; following a launch or repository link requires network access.
+
+![Quion Launcher desktop app](docs/screenshot.png)
 
 ## Prepare a fresh workspace
 
