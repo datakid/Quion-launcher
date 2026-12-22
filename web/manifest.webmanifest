@@ -1,0 +1,13 @@
+{
+  "name": "Quion Launcher",
+  "short_name": "Quion",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#14110f",
+  "icons": [
+    {"src": "brand/quion-ink.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "brand/quion.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

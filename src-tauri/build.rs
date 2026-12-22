@@ -10,7 +10,7 @@ fn save(name: &str, bytes: &[u8]) {
 }
 
 fn main() {
-    println!("cargo:rerun-if-changed=../web");
+    println!("cargo:rerun-if-changed=../web/brand/quion-ink.svg");
     println!("cargo:rerun-if-changed=icons");
     fs::create_dir_all("icons").unwrap();
     let tree = usvg::Tree::from_data(
@@ -29,10 +29,21 @@ fn main() {
     save("128x128@2x.png", &png);
     save("icon.png", &png);
 
-    let mut ico = vec![0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 32, 0];
-    ico.extend_from_slice(&(png.len() as u32).to_le_bytes());
-    ico.extend_from_slice(&22u32.to_le_bytes());
-    ico.extend_from_slice(&png);
+    let sizes = [16u32, 32, 48, 64, 256];
+    let images: Vec<(u32, Vec<u8>)> = sizes.iter().map(|&size| (size, render(size))).collect();
+    let mut ico = vec![0, 0, 1, 0];
+    ico.extend_from_slice(&(images.len() as u16).to_le_bytes());
+    let mut offset = 6 + 16 * images.len() as u32;
+    for (size, data) in &images {
+        let dim = if *size > 255 { 0 } else { *size as u8 };
+        ico.extend_from_slice(&[dim, dim, 0, 0, 1, 0, 32, 0]);
+        ico.extend_from_slice(&(data.len() as u32).to_le_bytes());
+        ico.extend_from_slice(&offset.to_le_bytes());
+        offset += data.len() as u32;
+    }
+    for (_, data) in &images {
+        ico.extend_from_slice(data);
+    }
     save("icon.ico", &ico);
 
     let mut icns = b"icns\0\0\0\0".to_vec();

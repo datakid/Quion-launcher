@@ -5,7 +5,7 @@
   "build": { "frontendDist": "../web" },
   "app": {
     "withGlobalTauri": true,
-    "windows": [{ "label": "main", "title": "Quion", "width": 1180, "height": 800, "minWidth": 380, "minHeight": 520, "center": true }],
+    "windows": [{ "label": "main", "title": "Quion Launcher", "width": 1180, "height": 800, "minWidth": 380, "minHeight": 520, "center": true }],
     "security": { "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'" }
   },
   "bundle": {
